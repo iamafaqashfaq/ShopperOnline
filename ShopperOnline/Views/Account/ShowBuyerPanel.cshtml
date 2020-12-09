@@ -112,7 +112,6 @@
         var DraftItem = [];
         ///////////////////function for buy product///////////
         function buyNow(id) {
-            var regularPrice = document.getElementById(`RP${id}`).innerHTML;
             var salePrice = document.getElementById(`SP${id}`).innerHTML;
             var name = document.getElementById(`name${id}`).innerHTML;
             var description = document.getElementById(`D${id}`).innerHTML;
@@ -121,49 +120,50 @@
             var sku = document.getElementById(`sku${id}`).innerHTML;
             var barcodeNumber = document.getElementById(`BN${id}`).innerHTML;
             var grandtotal = parseFloat(salePrice) * parseFloat(qty);
-            $.ajax({
-                /**/
-                url: 'https://shopalive.p.rapidapi.com/v1/Orders',
-                /**/
-                type: "post",
-                data: JSON.stringify({
-                    "customerID": uid,
-                    "OrderStatus": "Submitted",
-                    "items": [
-                        {
-                            "itemSKU": sku,
-                            "itemName": name,
-                            "description": description,
-                            "salePrice": salePrice,
-                            "adjustedPrice": 0,
-                            "adjustmentType": "",
-                            "qty": qty,
-                            "tax": 0,
-                            "subtotal": 100
-                        }
-                    ],
-                    "grandTotal": grandtotal,
-                    "tax": 0,
-                    "discount": 0,
-                    "delivery": 0,
-                    "netTotal": grandtotal
-                }),
-                contentType: "application/json",
-                headers: {
-                    "x-rapidapi-key": rapidApiKey,
-                    "B2B-TENANT-ID": tid,
-                    "B2B-USER-ID": uid,
-                    "x-rapidapi-host": rapidApiHost
-                },
-                success: function (response, status) {
-                    if (status == "success") {
-                        alert("Thnks For Buy Product")
-                    }
-                },
-                error: function (error) {
-                    console.log(error)
-                }
-            });
+            window.location.href = '@Url.ActionLink("BuyNowCheckout", "Store")?sku=' + sku + '&Q=' + qty + '&P=' + salePrice + '&N=' + name + '&GT=' + grandtotal + '&D=' + description ;
+            //$.ajax({
+            //    /**/
+            //    url: 'https://shopalive.p.rapidapi.com/v1/Orders',
+            //    /**/
+            //    type: "post",
+            //    data: JSON.stringify({
+            //        "customerID": uid,
+            //        "OrderStatus": "Submitted",
+            //        "items": [
+            //            {
+            //                "itemSKU": sku,
+            //                "itemName": name,
+            //                "description": description,
+            //                "salePrice": salePrice,
+            //                "adjustedPrice": 0,
+            //                "adjustmentType": "",
+            //                "qty": qty,
+            //                "tax": 0,
+            //                "subtotal": 100
+            //            }
+            //        ],
+            //        "grandTotal": grandtotal,
+            //        "tax": 0,
+            //        "discount": 0,
+            //        "delivery": 0,
+            //        "netTotal": grandtotal
+            //    }),
+            //    contentType: "application/json",
+            //    headers: {
+            //        "x-rapidapi-key": rapidApiKey,
+            //        "B2B-TENANT-ID": tid,
+            //        "B2B-USER-ID": uid,
+            //        "x-rapidapi-host": rapidApiHost
+            //    },
+            //    success: function (response, status) {
+            //        if (status == "success") {
+            //            alert("Thnks For Buy Product")
+            //        }
+            //    },
+            //    error: function (error) {
+            //        console.log(error)
+            //    }
+            //});
         }
         //////////////function for add cart product/////////////
         function addToCart(id) {
@@ -234,7 +234,7 @@
             },
         success: function (res, status) {
             if (status == "success") {
-                
+
                     ///////////////////Show product list/////////////////////
                     for (var i = 0; i < res.length; i++) {
                         $("#product").append(`
@@ -330,7 +330,7 @@
                 </div>`
                         );
                 }
-                
+
 
 
             }
@@ -339,7 +339,7 @@
             console.log(error)
         }
         });
-        
+
 
     </script>
 }
